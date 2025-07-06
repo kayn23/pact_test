@@ -1,4 +1,6 @@
 class Users::Create < ActiveInteraction::Base
+  include Validations::StringArrayValidator
+
   hash :params do
     string :name
     string :patronymic
@@ -16,6 +18,7 @@ class Users::Create < ActiveInteraction::Base
   validate :email_must_be_unique
   validate :age_range
   validate :gender_value
+  validate :interests_must_be_strings
 
   def execute
     user_full_name = "#{params['surname']} #{params['name']} #{params['patronymic']}"
@@ -55,5 +58,9 @@ class Users::Create < ActiveInteraction::Base
     unless %w[male female].include?(params[:gender])
       errors.add(:gender, "must be 'male' or 'female'")
     end
+  end
+
+  def interests_must_be_strings
+    string_array_validation :interests
   end
 end

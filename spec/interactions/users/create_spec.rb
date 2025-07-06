@@ -31,10 +31,18 @@ RSpec.describe Users::Create, type: :interaction do
     expect(user.gender).to eq("male")
   end
 
-  it "assigns interests to the user" do
-    result = described_class.run(params: valid_params)
-    user = result.result
-    expect(user.interests.map(&:name)).to contain_exactly("Music", "Sports")
+  describe 'interests' do
+    it "assigns interests to the user" do
+      result = described_class.run(params: valid_params)
+      user = result.result
+      expect(user.interests.map(&:name)).to contain_exactly("Music", "Sports")
+    end
+
+    it "interests invalid format" do
+      result = described_class.run(params: valid_params.merge(interests: [ 1, 2 ]))
+      expect(result).not_to be_valid
+      expect(result.errors.messages[:interests]).to include(/must contain only strings/)
+    end
   end
 
   it "assigns skills to the user" do

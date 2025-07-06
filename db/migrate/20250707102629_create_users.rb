@@ -8,6 +8,8 @@ class CreateUsers < ActiveRecord::Migration[8.0]
       t.string :nationality
       t.string :country
       t.string :gender
+      t.string :surname
+      t.string :user_full_name
 
       t.timestamps
     end

@@ -1,6 +1,6 @@
 source "https://rubygems.org"
 
-gem 'active_interaction', '~> 5.5'
+gem "active_interaction", "~> 5.5"
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
 gem "rails", "~> 8.0.2"
 # Use sqlite3 as the database for Active Record
@@ -45,4 +45,9 @@ group :development, :test do
 
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
+  gem "rspec-rails"
+  gem "faker"
+  gem "factory_bot_rails"
+  gem "pry-rails"
+  gem "pry-byebug"
 end

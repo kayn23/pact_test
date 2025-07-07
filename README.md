@@ -1,24 +1,14 @@
-# README
+# [Задание](./test_task.md)
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+# 2. Исправить опечатку Skil. Есть 2 пути решения. Описать оба.
 
-Things you may want to cover:
+- Выбран вариант с изменение таблицы и модели
 
-* Ruby version
+- Второй вариант изменить саму модель, не меняя таблицы в базе, а просто в модели указать на какую таблицу будет ссылаться модель
 
-* System dependencies
-
-* Configuration
-
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+```ruby
+class Skill < ApplicationRecord
+  self.table_name = "skils"
+  has_and_belongs_to_many :users
+end
+```
